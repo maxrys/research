@@ -93,17 +93,6 @@ struct ScrollCustom_Previews: PreviewProvider {
             }
         }
 
-        @ObservedObject static private var previewMode = ValueState<UInt>(0, onChangeBefore: { value in
-            switch value {
-                case 0: DemoState.shared.count =  0
-                case 1: DemoState.shared.count =  5
-                case 2: DemoState.shared.count = 10
-                case 3: DemoState.shared.count = 20
-                case 4: DemoState.shared.count = 30
-                default: break
-            }
-        })
-
         var body: some View {
             VStack(spacing: 0) {
                 ScrollCustom(axis: .vertical, aligment: .top, scrollAfter: .init(width: 200, height: 200)) {
@@ -111,9 +100,17 @@ struct ScrollCustom_Previews: PreviewProvider {
                 }.background(Color.gray)
                 PreviewMode(
                     title: "count",
-                    state: Self.previewMode,
                     modes: ["0", "5", "10", "20", "30"]
-                )
+                ) { index in
+                    switch index {
+                        case 0: DemoState.shared.count =  0
+                        case 1: DemoState.shared.count =  5
+                        case 2: DemoState.shared.count = 10
+                        case 3: DemoState.shared.count = 20
+                        case 4: DemoState.shared.count = 30
+                        default: break
+                    }
+                }
             }.frame(
                 width: 200, height: 280
             )

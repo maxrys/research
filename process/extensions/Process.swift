@@ -19,18 +19,18 @@ extension Process {
     }
 
     static func shell(path: String = "/bin/zsh", args: [String] = [], separatedBy: String = "\n") -> ShellResult {
-        let task = Self()
+        let process = Self()
         let pipeOut = Pipe()
         let pipeErr = Pipe()
-        task.standardInput = nil
-        task.standardOutput = pipeOut
-        task.standardError = pipeErr
-        task.executableURL = URL(fileURLWithPath: path)
-        task.arguments = args
+        process.standardInput = nil
+        process.standardOutput = pipeOut
+        process.standardError = pipeErr
+        process.executableURL = URL(fileURLWithPath: path)
+        process.arguments = args
         do {
-            try task.run()
-            task.waitUntilExit()
-            if (task.terminationStatus == 0) {
+            try process.run()
+            process.waitUntilExit()
+            if (process.terminationStatus == 0) {
                 return .ok(
                     lines: pipeOut.fileHandleForReading.readDataToEndOfFile().toString
                         .trimPrefix("\n")
@@ -39,7 +39,7 @@ extension Process {
                 )
             } else {
                 return .error(
-                    code: task.terminationStatus,
+                    code: process.terminationStatus,
                     description: pipeErr.fileHandleForReading.readDataToEndOfFile().toString
                         .trimPrefix("\n")
                         .trimSuffix("\n")
@@ -53,7 +53,7 @@ extension Process {
     static func systemUsers() -> [String] {
         let shellResult = Self.shell(
             path: "/usr/bin/env",
-            args: ["dscl", ".", "list", "/Users"]
+            args: ["dscl", ".", "-list", "/Users"]
         )
         switch shellResult {
             case .ok(let lines):
