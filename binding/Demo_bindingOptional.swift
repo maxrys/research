@@ -22,7 +22,7 @@ struct Demo_bindingOptional: View {
             /* MARK: Binding.constant */
 
             DemoToggleOptional("Binding.constant: \(isOn)",
-                isOn: Binding.constant(self.isOn)) { isOn in
+                isOn: .constant(self.isOn)) { isOn in
                     self.isOn = !isOn
                     self.onChange(self.isOn)
                 }
