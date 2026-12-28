@@ -7,14 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		50309B502F5DD689008CA064 /* TableCustomColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50309B4D2F5DD689008CA064 /* TableCustomColors.swift */; };
-		50309B512F5DD689008CA064 /* TableCustom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50309B4C2F5DD689008CA064 /* TableCustom.swift */; };
-		50309B522F5DD689008CA064 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 50309B4E2F5DD689008CA064 /* Assets.xcassets */; };
 		50309B542F5DD76A008CA064 /* Color.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50309B532F5DD76A008CA064 /* Color.swift */; };
 		50309B562F5DD798008CA064 /* NSEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50309B552F5DD798008CA064 /* NSEvent.swift */; };
 		50309B582F5DD7D5008CA064 /* Set.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50309B572F5DD7D5008CA064 /* Set.swift */; };
 		50309B5A2F5DD827008CA064 /* View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50309B592F5DD827008CA064 /* View.swift */; };
-		506421512F5DF3790020F6C8 /* TableCustom_HeadCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 506421502F5DF3790020F6C8 /* TableCustom_HeadCell.swift */; };
+		5049002C30E261CC00DC266F /* TableCustom_HeadCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5049002830E2617200DC266F /* TableCustom_HeadCell.swift */; };
+		5049002D30E261CC00DC266F /* TableCustom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5049002730E2617200DC266F /* TableCustom.swift */; };
+		5049002E30E261CC00DC266F /* TableCustomColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5049002930E2617200DC266F /* TableCustomColors.swift */; };
+		5049002F30E2620300DC266F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5049002A30E2617200DC266F /* Assets.xcassets */; };
 		5075015C2EF94AA000624409 /* Array.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5075015B2EF94A7E00624409 /* Array.swift */; };
 		5075015E2EF94AD800624409 /* ResultBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5075015D2EF94AD100624409 /* ResultBuilder.swift */; };
 		50993B6C2D33C4C900195667 /* app.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50993B6B2D33C4C900195667 /* app.swift */; };
@@ -24,14 +24,14 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		50309B4C2F5DD689008CA064 /* TableCustom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableCustom.swift; sourceTree = "<group>"; };
-		50309B4D2F5DD689008CA064 /* TableCustomColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableCustomColors.swift; sourceTree = "<group>"; };
-		50309B4E2F5DD689008CA064 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		50309B532F5DD76A008CA064 /* Color.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Color.swift; sourceTree = "<group>"; };
 		50309B552F5DD798008CA064 /* NSEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSEvent.swift; sourceTree = "<group>"; };
 		50309B572F5DD7D5008CA064 /* Set.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Set.swift; sourceTree = "<group>"; };
 		50309B592F5DD827008CA064 /* View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = View.swift; sourceTree = "<group>"; };
-		506421502F5DF3790020F6C8 /* TableCustom_HeadCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableCustom_HeadCell.swift; sourceTree = "<group>"; };
+		5049002730E2617200DC266F /* TableCustom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableCustom.swift; sourceTree = "<group>"; };
+		5049002830E2617200DC266F /* TableCustom_HeadCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableCustom_HeadCell.swift; sourceTree = "<group>"; };
+		5049002930E2617200DC266F /* TableCustomColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableCustomColors.swift; sourceTree = "<group>"; };
+		5049002A30E2617200DC266F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5075015B2EF94A7E00624409 /* Array.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Array.swift; sourceTree = "<group>"; };
 		5075015D2EF94AD100624409 /* ResultBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultBuilder.swift; sourceTree = "<group>"; };
 		50993B682D33C4C900195667 /* app.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = app.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -53,13 +53,13 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		50309B4F2F5DD689008CA064 /* TableCustom */ = {
+		5049002B30E2617200DC266F /* TableCustom */ = {
 			isa = PBXGroup;
 			children = (
-				50309B4C2F5DD689008CA064 /* TableCustom.swift */,
-				506421502F5DF3790020F6C8 /* TableCustom_HeadCell.swift */,
-				50309B4D2F5DD689008CA064 /* TableCustomColors.swift */,
-				50309B4E2F5DD689008CA064 /* Assets.xcassets */,
+				5049002730E2617200DC266F /* TableCustom.swift */,
+				5049002830E2617200DC266F /* TableCustom_HeadCell.swift */,
+				5049002930E2617200DC266F /* TableCustomColors.swift */,
+				5049002A30E2617200DC266F /* Assets.xcassets */,
 			);
 			path = TableCustom;
 			sourceTree = "<group>";
@@ -100,7 +100,7 @@
 		50CE722F2EE582E500FE3282 /* components */ = {
 			isa = PBXGroup;
 			children = (
-				50309B4F2F5DD689008CA064 /* TableCustom */,
+				5049002B30E2617200DC266F /* TableCustom */,
 			);
 			path = components;
 			sourceTree = "<group>";
@@ -178,7 +178,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				50309B522F5DD689008CA064 /* Assets.xcassets in Resources */,
+				5049002F30E2620300DC266F /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -192,16 +192,16 @@
 				50993B6C2D33C4C900195667 /* app.swift in Sources */,
 				5075015C2EF94AA000624409 /* Array.swift in Sources */,
 				5075015E2EF94AD800624409 /* ResultBuilder.swift in Sources */,
-				506421512F5DF3790020F6C8 /* TableCustom_HeadCell.swift in Sources */,
-				50309B502F5DD689008CA064 /* TableCustomColors.swift in Sources */,
 				50309B562F5DD798008CA064 /* NSEvent.swift in Sources */,
-				50309B512F5DD689008CA064 /* TableCustom.swift in Sources */,
 				50309B5A2F5DD827008CA064 /* View.swift in Sources */,
 				50BAFD4F2F6BEC1B004A057F /* NSWindow.swift in Sources */,
 				50309B582F5DD7D5008CA064 /* Set.swift in Sources */,
 				50309B542F5DD76A008CA064 /* Color.swift in Sources */,
 				50E4B0FB2FF28FEC008D625B /* HVStack.swift in Sources */,
 				50E4B0FC2FF28FEC008D625B /* Previewer.swift in Sources */,
+				5049002C30E261CC00DC266F /* TableCustom_HeadCell.swift in Sources */,
+				5049002D30E261CC00DC266F /* TableCustom.swift in Sources */,
+				5049002E30E261CC00DC266F /* TableCustomColors.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

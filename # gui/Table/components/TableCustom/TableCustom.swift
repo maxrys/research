@@ -126,8 +126,8 @@ struct TableCustom: View {
                         cell.id(index)
                             .padding(self.bodyCellPadding)
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: self.headCells[safe: colIndex]?.alignment ?? .center)
-                            .foregroundPolyfill(Color.tableCustom.rowTextColor(isSelected, self.appIsFocused))
-                            .background(Color.tableCustom.rowBackgroundColor(isSelected, isEven, self.appIsFocused))
+                            .foregroundPolyfill(Color.tableCustom.rowTextColor(isSelected, self.appIsFocused, self.colorScheme))
+                            .background(Color.tableCustom.rowBackgroundColor(isSelected, isEven, self.appIsFocused, self.colorScheme))
                             .onTapGesture { self.onClickRow(rowIndex) }
                     }
                 }

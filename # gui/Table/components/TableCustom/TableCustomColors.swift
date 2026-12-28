@@ -14,7 +14,7 @@ extension Color {
         static let bodyRowOddBackground  = Color("color TableCustom Body Row Odd Background")
         static let bodyRowEvenBackground = Color("color TableCustom Body Row Even Background")
 
-        static func rowTextColor(_ isSelected: Bool, _ appIsFocused: Bool) -> Color {
+        static func rowTextColor(_ isSelected: Bool, _ appIsFocused: Bool, _ colorScheme: ColorScheme) -> Color {
             if (isSelected == true && appIsFocused == true) { return .white }
             if (isSelected != true && appIsFocused == true) { return .label }
             if (isSelected == true && appIsFocused != true) { return .label }
@@ -22,7 +22,7 @@ extension Color {
             return .clear
         }
 
-        static func rowBackgroundColor(_ isSelected: Bool, _ isEven: Bool, _ appIsFocused: Bool) -> Color {
+        static func rowBackgroundColor(_ isSelected: Bool, _ isEven: Bool, _ appIsFocused: Bool, _ colorScheme: ColorScheme) -> Color {
             if (isSelected != true && isEven != true                        ) { return .tableCustom.bodyRowOddBackground }
             if (isSelected != true && isEven == true                        ) { return .tableCustom.bodyRowEvenBackground }
             if (isSelected == true && isEven != true && appIsFocused == true) { return .selectedContentBackground.opacity(0.9) }
