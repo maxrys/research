@@ -25,10 +25,10 @@ extension Color {
         static func rowBackgroundColor(_ isSelected: Bool, _ isEven: Bool, _ appIsFocused: Bool, _ colorScheme: ColorScheme) -> Color {
             if (isSelected != true && isEven != true                        ) { return .tableCustom.bodyRowOddBackground }
             if (isSelected != true && isEven == true                        ) { return .tableCustom.bodyRowEvenBackground }
-            if (isSelected == true && isEven != true && appIsFocused == true) { return .selectedContentBackground.opacity(0.9) }
+            if (isSelected == true && isEven != true && appIsFocused == true) { return .selectedContentBackground }
             if (isSelected == true && isEven == true && appIsFocused == true) { return .selectedContentBackground }
-            if (isSelected == true && isEven != true && appIsFocused != true) { return .selectedContentUnactiveBackground.opacity(0.9) }
-            if (isSelected == true && isEven == true && appIsFocused != true) { return .selectedContentUnactiveBackground }
+            if (isSelected == true && isEven != true && appIsFocused != true) { return colorScheme == .dark ? Color.NS[.gray] : Color.NS[.lightGray] }
+            if (isSelected == true && isEven == true && appIsFocused != true) { return colorScheme == .dark ? Color.NS[.gray] : Color.NS[.lightGray] }
             return .clear
         }
 
