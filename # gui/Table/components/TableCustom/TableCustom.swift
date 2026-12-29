@@ -175,7 +175,7 @@ struct TableCustom: View {
                 if (NSEvent.isPressedCommandButton) {
                     binding.wrappedValue.toggle(rowIndex)
                 } else if (NSEvent.isPressedShiftButton) {
-                    if let lastSelected {
+                    if let lastSelected, lastSelected < self.rowsCount {
                         if (lastSelected >= rowIndex)
                              { binding.wrappedValue.formUnion(rowIndex ... lastSelected) }
                         else { binding.wrappedValue.formUnion(lastSelected ... rowIndex) }

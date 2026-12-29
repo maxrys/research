@@ -191,10 +191,11 @@ import SwiftUI
                     spacing: 1,
                 ) { Text(NSLocalizedString("Column 2", comment: "")).font(.system(size: 11)) }
             },
-            bodyAsArray: (0 ... 1000).flatMap { index in [
-                AnyView(Text("\(index)")),
-                AnyView(Text("\(index)")),
-            ]}
+            bodyAsArray: (0 ... 1000).flatMap { index in
+                if (index != 1000)
+                     { [AnyView(Text("\(index)")), AnyView(Text("\(index)"))] }
+                else { [AnyView(Text("\(index)"))] }
+            }
         )
     }
 
