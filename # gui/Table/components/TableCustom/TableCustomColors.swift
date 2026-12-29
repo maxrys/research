@@ -27,8 +27,8 @@ extension Color {
             if (isSelected != true && isEven == true                        ) { return .tableCustom.bodyRowEvenBackground }
             if (isSelected == true && isEven != true && appIsFocused == true) { return .selectedContentBackground }
             if (isSelected == true && isEven == true && appIsFocused == true) { return .selectedContentBackground.opacity(0.9) }
-            if (isSelected == true && isEven != true && appIsFocused != true) { return colorScheme == .dark ? Color.NS[.gray] : Color.NS[.lightGray] }
-            if (isSelected == true && isEven == true && appIsFocused != true) { return colorScheme == .dark ? Color.NS[.gray] : Color.NS[.lightGray] }
+            if (isSelected == true && isEven != true && appIsFocused != true) { return colorScheme == .dark ? Color.NS[.gray]              : Color.NS[.lightGray] }
+            if (isSelected == true && isEven == true && appIsFocused != true) { return colorScheme == .dark ? Color.NS[.gray].opacity(0.9) : Color.NS[.lightGray].opacity(0.9) }
             return .clear
         }
 
