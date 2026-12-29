@@ -18,8 +18,8 @@ struct TableCustom: View {
     @State private var lastSelectedRow: Int = 0
     @State private var appIsFocused: Bool = true
 
-    private let isVisibleHeader: Bool
     private let windowID: String?
+    private let isVisibleHeader: Bool
     private let isFocusable: Bool
     private let isScrollable: Bool
     private let selectionType: SelectionType
@@ -40,7 +40,7 @@ struct TableCustom: View {
         isScrollable: Bool = true,
         selectionType: SelectionType = .multiple,
         headCellPadding: EdgeInsets = .init(top: 7, leading: 10, bottom: 7, trailing: 10),
-        bodyCellPadding: EdgeInsets = .init(top: 4, leading: 8, bottom: 4, trailing: 8),
+        bodyCellPadding: EdgeInsets = .init(top: 4, leading:  8, bottom: 4, trailing:  8),
         @ViewBuilderArray<TableCustom_HeadCell> head headCells: () -> [TableCustom_HeadCell],
         bodyAsArray bodyCells: [any View]
     ) {
