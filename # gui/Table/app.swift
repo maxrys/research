@@ -7,9 +7,9 @@ import SwiftUI
 
 @main struct ThisApp: App {
 
-    @State var selectedRow: Int? = nil
-    @State var selectedRows: Set<Int> = []
-    @State var selectedRowsInBigTable: Set<Int> = []
+    @State var selectedRow: UInt? = nil
+    @State var selectedRows: Set<UInt> = []
+    @State var selectedRowsInBigTable: Set<UInt> = []
 
     var body: some Scene {
         WindowGroup {

@@ -8,13 +8,13 @@ import SwiftUI
 struct TableCustom: View {
 
     enum Selection {
-        case single  (Binding<Int?>)
-        case multiple(Binding<Set<Int>>)
+        case single  (Binding<UInt?>)
+        case multiple(Binding<Set<UInt>>)
         case none
     }
 
     @Environment(\.colorScheme) private var colorScheme
-    @State private var lastSelected: Int? = nil
+    @State private var lastSelected: UInt? = nil
     @State private var appIsFocused: Bool = true
 
     private let selection: Selection
@@ -27,9 +27,9 @@ struct TableCustom: View {
     private let headCells: [TableCustom_HeadCell]
     private let bodyCells: [AnyView]
 
-    private var rowsCount: Int {
-        self.bodyCells.count / self.headCells.count
-    }
+    private var headCellsCount: UInt { UInt(self.headCells.count) }
+    private var bodyCellsCount: UInt { UInt(self.bodyCells.count) }
+    private var rowsCount: UInt { self.bodyCellsCount / self.headCellsCount }
 
     init?(
         selection: Selection = .none,
@@ -84,7 +84,7 @@ struct TableCustom: View {
     }
 
     private var gridColumns: [GridItem] {
-        (0 ... self.headCells.count - 1).reduce(into: [GridItem]()) { result, index in
+        (0 ... self.headCellsCount - 1).reduce(into: [GridItem]()) { result, index in
             if let cell = self.headCells[safe: index] {
                 result.append(GridItem(cell.size, spacing: cell.spacing, alignment: cell.alignment))
             }
@@ -117,10 +117,10 @@ struct TableCustom: View {
             /* MARK: Body */
 
             let bodyGrid = LazyVGrid(columns: gridColumns, spacing: 0) {
-                ForEach(self.bodyCells.indices, id: \.self) { index in
+                ForEach(0 ..< self.bodyCellsCount, id: \.self) { index in
                     if let cell = self.bodyCells[safe: index] {
-                        let rowIndex = index / self.headCells.count
-                        let colIndex = index % self.headCells.count
+                        let rowIndex = index / self.headCellsCount
+                        let colIndex = index % self.headCellsCount
                         let isEven = rowIndex % 2 == 0
                         let isSelected: Bool = {
                             switch (self.selection) {
@@ -168,7 +168,7 @@ struct TableCustom: View {
         .opacity(0.2)
     }
 
-    public func onClickRow(_ rowIndex: Int) {
+    public func onClickRow(_ rowIndex: UInt) {
         switch (self.selection) {
 
             case .multiple(let binding):
@@ -204,7 +204,7 @@ struct TableCustom: View {
 
 struct TableCustom_Previews1: PreviewProvider {
     struct ViewWithState: View {
-        @State private var selected: Set<Int> = [4]
+        @State private var selected: Set<UInt> = [4]
         var body: some View {
             VStack(spacing: 0) {
                 Previewer(axis: .horizontal, padding: 20) {
@@ -247,7 +247,7 @@ struct TableCustom_Previews1: PreviewProvider {
 
 struct TableCustom_Previews2: PreviewProvider {
     struct ViewWithState: View {
-        @State private var selected: Set<Int> = [4]
+        @State private var selected: Set<UInt> = [4]
         var body: some View {
             VStack(spacing: 0) {
                 Previewer(axis: .horizontal, padding: 20) {
