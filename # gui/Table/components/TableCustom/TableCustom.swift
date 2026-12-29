@@ -182,7 +182,9 @@ struct TableCustom: View {
                 self.lastSelected = rowIndex
 
             case .single(let binding):
-                binding.wrappedValue = rowIndex
+                if (NSEvent.isPressedCommandButton)
+                     { binding.wrappedValue = binding.wrappedValue == rowIndex ? nil : rowIndex }
+                else { binding.wrappedValue = rowIndex }
 
             case .none: break
         }
