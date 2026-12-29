@@ -31,7 +31,7 @@ struct TableCustom: View {
         self.bodyCells.count / self.headCells.count
     }
 
-    init(
+    init?(
         selection: Selection = .none,
         windowID: String? = nil,
         isVisibleHeader: Bool = true,
@@ -42,6 +42,8 @@ struct TableCustom: View {
         @ViewBuilderArray<TableCustom_HeadCell> head headCells: () -> [TableCustom_HeadCell],
         bodyAsArray bodyCells: [any View]
     ) {
+        let resolvedHeadCells = headCells()
+        guard !resolvedHeadCells.isEmpty else { return nil }
         self.selection = selection
         self.windowID = windowID
         self.isVisibleHeader = isVisibleHeader
@@ -49,13 +51,13 @@ struct TableCustom: View {
         self.isScrollable = isScrollable
         self.headCellPadding = headCellPadding
         self.bodyCellPadding = bodyCellPadding
-        self.headCells = headCells()
+        self.headCells = resolvedHeadCells
         self.bodyCells = bodyCells.map({ item in
             AnyView(item)
         })
     }
 
-    init(
+    init?(
         selection: Selection = .none,
         windowID: String? = nil,
         isVisibleHeader: Bool = true,
@@ -66,6 +68,8 @@ struct TableCustom: View {
         @ViewBuilderArray<TableCustom_HeadCell> head headCells: () -> [TableCustom_HeadCell],
         @ViewBuilderArray<View> bodyAsViews bodyCells: () -> [any View]
     ) {
+        let resolvedHeadCells = headCells()
+        guard !resolvedHeadCells.isEmpty else { return nil }
         self.selection = selection
         self.windowID = windowID
         self.isVisibleHeader = isVisibleHeader
@@ -73,7 +77,7 @@ struct TableCustom: View {
         self.isScrollable = isScrollable
         self.headCellPadding = headCellPadding
         self.bodyCellPadding = bodyCellPadding
-        self.headCells = headCells()
+        self.headCells = resolvedHeadCells
         self.bodyCells = bodyCells().map { item in
             AnyView(item)
         }
